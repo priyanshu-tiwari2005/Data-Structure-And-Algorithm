@@ -1,17 +1,19 @@
 class Solution {
     public int majorityElement(int[] nums) {
         int n = nums.length;
-        HashMap<Integer , Integer>map = new HashMap<>();
+        HashMap<Integer , Integer>freq = new HashMap<>();
+
         for(int i=0 ; i<n ; i++){
-            if(!map.containsKey(nums[i])){
-                map.put(nums[i] , 1);
+            if(!freq.containsKey(nums[i])){
+                freq.put(nums[i] , 1);
             }else{
-                map.put(nums[i] , map.get(nums[i])+1);
+                freq.put(nums[i] , freq.get(nums[i])+1);
             }
         }
-        for(int key : map.keySet()){
-            int val = map.get(key);
-            if(val > (n/2)){
+
+        for(int key : freq.keySet()){
+            int val = freq.get(key);
+            if(val > n/2){
                 return key;
             }
         }
