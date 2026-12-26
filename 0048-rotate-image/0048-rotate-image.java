@@ -1,26 +1,30 @@
 class Solution {
-    public void rotate(int[][] matrix) {
-        int n = matrix.length;
-        int m = matrix[0].length;
+    public void rotate(int[][] nums) {
+        int n = nums.length;
+        // transpose matrix
 
         for(int i=0 ; i<n ; i++){
-            for(int j=i ; j<m ; j++){
-                int temp = matrix[i][j];
-                matrix[i][j] = matrix[j][i];
-                matrix[j][i] = temp;
+            for(int j=i+1; j<n ; j++){
+                 int temp = nums[i][j];
+                 nums[i][j] = nums[j][i];
+                 nums[j][i] = temp;
             }
         }
+
+        // reverse each row
+
         for(int i=0 ; i<n ; i++){
             int start = 0;
-            int end = m - 1;
+            int end = n-1;
+
             while(start < end){
-                int temp = matrix[i][start];
-                matrix[i][start] = matrix[i][end];
-                matrix[i][end] = temp;
+                int temp = nums[i][start];
+                nums[i][start] = nums[i][end];
+                nums[i][end] = temp;
                 start++;
                 end--;
             }
+
         }
-       
     }
 }
