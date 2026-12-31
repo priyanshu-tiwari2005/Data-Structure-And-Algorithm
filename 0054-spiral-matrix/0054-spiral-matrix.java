@@ -1,39 +1,47 @@
+
 class Solution {
     public List<Integer> spiralOrder(int[][] matrix) {
-        int m = matrix.length;
-        int n = matrix[0].length;
+        int n = matrix.length;
+        int m = matrix[0].length;
 
         int topRow = 0;
-        int bottomRow = m-1;
+        int bottomRow = n - 1;
         int leftCol = 0;
-        int rightCol = n-1;
+        int rightCol = m - 1;
 
-        List<Integer>ans = new ArrayList<>();
+        List<Integer> ans = new ArrayList<>();
 
-        while(topRow <= bottomRow && leftCol <= rightCol){
-            for(int j=leftCol ; j<=rightCol ; j++){
-                ans.add(matrix[topRow][j]);
+        while (topRow <= bottomRow && leftCol <= rightCol) {
+
+            // 1. Left to Right
+            for (int i = leftCol; i <= rightCol; i++) {
+                ans.add(matrix[topRow][i]);
             }
             topRow++;
-            for(int i=topRow ; i<=bottomRow ; i++){
-                ans.add(matrix[i][rightCol]);
+
+            // 2. Top to Bottom
+            for (int j = topRow; j <= bottomRow; j++) {
+                ans.add(matrix[j][rightCol]);
             }
             rightCol--;
-            if(topRow <= bottomRow){
-               for(int j=rightCol ; j>=leftCol ; j--){
-                ans.add(matrix[bottomRow][j]);
-              }
-              bottomRow--;
+
+            // 3. Right to Left
+            if (topRow <= bottomRow) {
+                for (int i = rightCol; i >= leftCol; i--) {
+                    ans.add(matrix[bottomRow][i]);
+                }
+                bottomRow--;
             }
-            
-            if(leftCol <= rightCol){
-              for(int i=bottomRow ; i>=topRow ; i--){
-                ans.add(matrix[i][leftCol]);
-              }
-              leftCol++;
+
+            // 4. Bottom to Top
+            if (leftCol <= rightCol) {
+                for (int j = bottomRow; j >= topRow; j--) {
+                    ans.add(matrix[j][leftCol]);
+                }
+                leftCol++;
             }
-            
         }
+
         return ans;
     }
 }
